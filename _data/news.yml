@@ -1,0 +1,7 @@
+# One entry per news item. Add new items at the top; the page sorts by date anyway.
+# The home page shows the latest 5 and folds the rest under "Earlier news".
+# text accepts Markdown, such as [link text](https://example.com).
+- date: 2026-11-28
+  text: "I successfully defended my PhD dissertation and am now on the job market."
+#- date: 2026-11-01
+#  text: "Placeholder: replace with a paper acceptance, a talk, an award or a visit."

@@ -1,0 +1,25 @@
+{% assign news_items = site.data.news | sort: "date" | reverse %}
+{% assign news_limit = include.limit | default: 5 %}
+<style>
+  .news-list { list-style: none; margin: 0 0 1em; padding: 0; }
+  .news-list li { display: grid; grid-template-columns: 6.5em 1fr; gap: 1em; padding: 0.45em 0; border-bottom: 1px solid var(--global-border-color); }
+  .news-list time { color: var(--global-text-color-light); font-size: 0.85em; padding-top: 0.15em; }
+  .news-list p { margin: 0; }
+  .news-more summary { cursor: pointer; color: var(--global-link-color); padding: 0.3em 0; }
+  @media (max-width: 600px) { .news-list li { grid-template-columns: 1fr; gap: 0; } }
+</style>
+<ul class="news-list">
+  {% for n in news_items limit: news_limit %}
+  <li><time datetime="{{ n.date | date: '%Y-%m-%d' }}">{{ n.date | date: "%b %Y" }}</time><div>{{ n.text | markdownify | remove: "<p>" | remove: "</p>" }}</div></li>
+  {% endfor %}
+</ul>
+{% if news_items.size > news_limit %}
+<details class="news-more">
+  <summary>Earlier news</summary>
+  <ul class="news-list">
+    {% for n in news_items offset: news_limit %}
+    <li><time datetime="{{ n.date | date: '%Y-%m-%d' }}">{{ n.date | date: "%b %Y" }}</time><div>{{ n.text | markdownify | remove: "<p>" | remove: "</p>" }}</div></li>
+    {% endfor %}
+  </ul>
+</details>
+{% endif %}

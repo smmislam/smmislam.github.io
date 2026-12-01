@@ -1,0 +1,64 @@
+---
+layout: archive
+permalink: /blog/
+title: "Blog"
+author_profile: true
+redirect_from:
+  - /year-archive/
+---
+
+{% include base_path %}
+
+<style>
+  .blog-controls { display: flex; flex-wrap: wrap; gap: 0.75em; margin-bottom: 1em; }
+  .blog-controls input[type="search"] { flex: 1 1 16em; }
+  .blog-controls input, .blog-controls select {
+    padding: 0.5em 0.7em; font: inherit; color: var(--global-text-color);
+    background: var(--global-bg-color); border: 1px solid var(--global-border-color); border-radius: 4px;
+  }
+  .blog-tags { display: flex; flex-wrap: wrap; gap: 0.4em; margin: 0 0 1em; }
+  .blog-tag {
+    font: inherit; font-size: 0.85em; cursor: pointer; padding: 0.15em 0.75em; border-radius: 999px;
+    color: var(--global-text-color); background: transparent; border: 1px solid var(--global-border-color);
+  }
+  .blog-tag:hover { border-color: var(--global-link-color); }
+  .blog-tag[aria-pressed="true"] { background: var(--global-link-color); border-color: var(--global-link-color); color: var(--global-bg-color); }
+  .blog-entry[hidden], #blog-empty[hidden] { display: none; }
+</style>
+
+<div class="blog-controls">
+  <input id="blog-search" type="search" placeholder="Search by title, tag or text" aria-label="Search posts" autocomplete="off">
+  <select id="blog-sort" aria-label="Sort posts">
+    <option value="date-desc">Date, newest first</option>
+    <option value="date-asc">Date, oldest first</option>
+    <option value="title-asc">Title, A to Z</option>
+    <option value="title-desc">Title, Z to A</option>
+  </select>
+</div>
+
+{% if site.tags.size > 0 %}
+<div class="blog-tags" role="group" aria-label="Filter by tag">
+  {% assign sorted_tags = site.tags | sort %}
+  {% for t in sorted_tags %}
+    <button type="button" class="blog-tag" data-tag="{{ t[0] | downcase | escape }}" aria-pressed="false">{{ t[0] }} ({{ t[1].size }})</button>
+  {% endfor %}
+</div>
+{% endif %}
+
+<p id="blog-count" class="page__meta" aria-live="polite"></p>
+
+<div id="blog-posts">
+  {% for post in site.posts %}
+  <div class="blog-entry"
+       data-title="{{ post.title | strip_html | downcase | escape }}"
+       data-date="{{ post.date | date: '%Y-%m-%d' }}"
+       data-tags="{{ post.tags | join: '|' | downcase | escape }}"
+       data-text="{{ post.excerpt | strip_html | strip_newlines | downcase | escape }}">
+    {% include archive-single.html %}
+  </div>
+  {% endfor %}
+</div>
+
+<p id="blog-empty" hidden>No posts match. Clear the search or the tag filter.</p>
+
+<script src="{{ base_path }}/assets/js/blog-filter.js" defer></script>

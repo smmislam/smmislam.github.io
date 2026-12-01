@@ -23,10 +23,10 @@ repository               : "smmislam/smmislam.github.io"
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
-  avatar           : "profile.jpg"
+  avatar           : "profile_gs.jpg"
   name             : "SM Mazharul Islam"
-  pronouns         : # example: "she/her"  
-  bio              : "PhD Student"
+  pronouns         : # example: "he/his"  
+  bio              : "Ph.D. Candidate"
   location         : "Arlington, TX"
   employer         : "The University of Texas at Arlington"
   uri              : # URL

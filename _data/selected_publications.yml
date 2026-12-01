@@ -1,0 +1,96 @@
+# One block per highlighted paper. The order here is the order shown on the page.
+#
+# title    paper title
+# authors  list of names; "SM Mazharul Islam" is bolded automatically (must match author.name in _config.yml)
+# venue    conference or journal
+# year     year of publication
+# note     optional highlight, such as "Best Paper Award" or "Oral presentation"
+# image    thumbnail file inside images/pubs/ (also used as the video poster)
+# video    short muted looping clip inside images/pubs/ (MP4, a few seconds, under about 5 MB)
+# youtube  YouTube video ID only (for example dQw4w9WgXcQ); takes priority over video and image
+# alt      short description of the thumbnail, for screen readers
+# abstract optional; shows as an expandable "Abstract"
+# links    any list of label and url. Use /files/name.pdf for a file placed in the files folder.
+
+- title: "Categorical Policies: Multimodal Policy Learning and Exploration in Continuous Control"
+  authors: ["SM Mazharul Islam", "Manfred Huber"]
+  venue: "IEEE Systems, Man, and Cybernetics (SMC)"
+  year: 2025
+  image: multimodal.png
+  alt: "Multimodal behavior of an agent"
+  abstract: "A policy in deep reinforcement learning (RL),
+either deterministic or stochastic, is commonly parameterized as
+a Gaussian distribution alone, limiting the learned behavior to
+be unimodal. However, the nature of many practical decision 
+making problems favors a multimodal policy that facilitates
+robust exploration of the environment and thus to address
+learning challenges arising from sparse rewards, complex dynamics, 
+or the need for strategic adaptation to varying contexts.
+This issue is exacerbated in continuous control domains where
+exploration usually takes place in the vicinity of the predicted
+optimal action, either through an additive Gaussian noise or
+the sampling process of a stochastic policy. In this paper, we
+introduce Categorical Policies to model multimodal behavior
+modes with an intermediate categorical distribution, and then
+generate output action that is conditioned on the sampled
+mode. We explore two sampling schemes that ensure differentiable discrete latent structure while maintaining efficient
+gradient-based optimization. By utilizing a latent categorical
+distribution to select the behavior mode, our approach naturally
+expresses multimodality while remaining fully differentiable via
+the sampling tricks. We evaluate our multimodal policy on a
+set of DeepMind Control Suite environments, demonstrating
+that through better exploration, our learned policies converge
+faster and outperform standard Gaussian policies. Our results
+indicate that the Categorical distribution serves as a powerful tool for structured exploration and multimodal behavior
+representation in continuous control."
+  links:
+#    - { label: "Code", url: "https://github.com/smmislam" }
+    - { label: "arXiv", url: "https://arxiv.org/pdf/2508.13922?" }
+
+
+
+- title: "Domain-Specific Sentiment Lexicons Induced from Labeled Documents"
+  authors: ["SM Mazharul Islam", "Xin Luna Dong", "Gerard De Melo"]
+  venue: "International Conference on Computational Linguistics (COLING)"
+  year: 2020
+#  video: placeholder-1.mp4
+  image: sentiment_scores.png
+  alt: "Sentiment score comparison of seed data and predicted lexicon in terms of correlation with
+domain-independent VADER scores"
+  abstract: "Sentiment analysis is an area of substantial relevance both in industry and in academia, 
+  including for instance in social studies. Although supervised learning algorithms have advanced considerably 
+  in recent years, in many settings it remains more practical to apply an unsupervised 
+  technique. The latter are oftentimes based on sentiment lexicons. However, existing sentiment 
+  lexicons reflect an abstract notion of polarity and do not do justice to the substantial differences 
+  of word polarities between different domains. In this work, we draw on a collection of domain specific data 
+  to induce a set of 24 domain-specific sentiment lexicons. We rely on initial linear 
+  models to induce initial word intensity scores, and then train new deep models based on word 
+  vector representations to overcome the scarcity of the original seed data. Our analysis shows substantial 
+  differences between domains, which make domain-specific sentiment lexicons a promising form of lexical 
+  resource in downstream tasks, and the predicted lexicons indeed perform 
+  effectively on tasks such as review classification and cross-lingual word sentiment prediction."
+  links:
+    - { label: "pdf", url: "https://aclanthology.org/2020.coling-main.578.pdf" }
+
+
+- title: "Semantic Segmentation of Retinal Blood Vessel via Multi-Scale Convolutional Neural Network"
+  authors: ["SM Mazharul Islam"]
+  venue: "International Joint Conference on Computational Intelligence (IJCCI)"
+  year: 2020
+#  video: placeholder-1.mp4
+  image: multiscale_seg_cnn.png
+  alt: "Sentiment score comparison of seed data and predicted lexicon in terms of correlation with
+domain-independent VADER scores"
+  abstract: "Segmentation of Retinal blood vessel is one of the key stages to automate diagnosis and detection of 
+  diseases such as Diabetic Retinopathy (DR),glaucoma, hypertension, Age-related Macular Degeneration (AMD) etc. 
+  In this paper, a novel semantic segmentation method is presented to extract the blood vessels from retinal 
+  fundus images using multi-scale convolutional neural net-work. Features are extracted from raw fundus images 
+  via Tsallis-entropy, adaptive histogram equalization and standard deviation. Then, a multi-scale convolutional 
+  neural network is applied on these features to semantically segment the blood vessels. The algorithm is trained 
+  only with the training-set images ofDRIVE database and then tested on both test-set images of DRIVE database and 
+  healthy-patient images of HRF database to evaluate its performance. During the whole evaluation process the network 
+  and its weighs has remained fixed. The results show that the proposed method achieves an accuracy, sensitivity, 
+  specificity of 95.38%, 79.23%, 97.73% respectively on DRIVE database and 94.03%, 77.52%, 96.07% 
+  respectively on HRF database."
+  links:
+    - { label: "pdf", url: "https://www.researchgate.net/profile/Sm-Mazharul-Islam/publication/336890473_Semantic_Segmentation_of_Retinal_Blood_Vessel_via_Multi-_Scale_Convolutional_Neural_Network/links/5db92ab392851c818014db0b/Semantic-Segmentation-of-Retinal-Blood-Vessel-via-Multi-Scale-Convolutional-Neural-Network.pdf" }
